@@ -1,16 +1,24 @@
-## 📊 Project Overview
+This project addresses a practical problem in NYC's taxi industry: drivers have
+limited tools to estimate trip profitability before accepting a ride. A trip's
+value depends on both its fare and how long it takes, but neither is known
+in advance.
 
-This project addresses a critical problem in NYC's taxi industry: **drivers lack real-time tools to assess trip profitability before acceptance**, 
-resulting in annual earnings losses of $10,000-$15,000 per driver through suboptimal ride selection.
+### Solution
+A dual-model machine learning system trained on NYC Yellow Taxi trips
+(January-June 2023) that predicts:
 
-### **Solution:**
-A dual-model machine learning system that predicts:
-- **Fare Amount** (91.3% accuracy)
-- **Trip Duration** (85.2% accuracy)
+- **Fare amount**: Linear Regression, R² = 0.913, MAE = $2.49
+- **Trip duration**: Random Forest, R² = 0.852, MAE = 2.72 min
+  (baseline Linear Regression: R² = 0.684, MAE = 4.49 min)
 
-Enabling drivers to calculate **expected earnings per hour ($/hour)** before accepting rides.
+Combining the two predictions gives an estimated earnings rate
+(predicted fare ÷ predicted duration in hours) that a driver could use
+to compare ride requests.
 
-### **Business Impact:**
-- **Per-driver earnings increase:** +12-17% ($7,200 annually)
-- **Fleet-wide revenue potential:** $546 million annually
-- **ROI:** $2.5M implementation cost vs $546M annual benefit
+### Scope and limitations
+- Models were trained on the first 500,000 rows of the dataset (479,971 after
+  cleaning), which likely over-represents early January; the full dataset has
+  about 19.5 million records.
+- No real-time traffic, weather, or geospatial features are included.
+- The earnings-per-hour estimate has not been validated against real driver
+  outcomes, so any financial impact is a hypothesis, not a result.
